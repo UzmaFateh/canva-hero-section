@@ -1,0 +1,326 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva - A new era of imagination</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple-gradient-top: #6a0dad; 
+            --purple-gradient-middle: #9400D3; 
+            --blue-gradient: #00BFFF; 
+            --blue-gradient: #00ffee;
+            --text-white: #ffffff;
+            --button-bg-light: #ffffff;
+            --button-text-dark: #333333;
+            --font-family-body: 'Poppins', sans-serif;
+            --font-family-logo: 'Montserrat', sans-serif; 
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family-body);
+            background: linear-gradient(180deg, var(--purple-gradient-top) 0%, var(--purple-gradient-middle) 10%, var(--blue-gradient) 80%);
+            min-height: 100vh;
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: hidden; 
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            padding: 2px 40px; 
+            box-sizing: border-box;
+            position: relative; 
+            z-index: 10;
+        }
+
+        /* FINAL LOGO: Styling for the provided logo image (ID: canva.png) */
+        .navbar-left img {
+            height: 7rem; 
+            width: auto; 
+            vertical-align: middle; 
+            margin-left: -5px; 
+            /* Ensure the logo is placed precisely */
+        }
+        
+        .navbar-middle {
+            display: flex; 
+            gap: 30px;
+            font-size: 14px; 
+        }
+
+        .navbar-middle a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500; 
+            white-space: nowrap;
+        }
+
+        .navbar-right {
+            display: flex; 
+            gap: 15px;
+        }
+        
+        .menu-container {
+            display: contents; 
+        }
+        
+        .navbar-button {
+            background: none;
+            border: 1px solid var(--text-white);
+            color: var(--text-white);
+            padding: 8px 15px; 
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .navbar-button.login {
+            background-color: var(--text-white);
+            color: var(--button-text-dark);
+        }
+
+        .menu-toggle {
+            display: none; 
+        }
+
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2px 10px 40px; 
+            max-width: 900px;
+            margin-top: -10%; 
+            flex-grow: 1; 
+            justify-content: center; 
+        }
+
+        .hero-title {
+            font-family: var(--font-family-body);
+            font-size: 80px; 
+            font-weight: 400; 
+            line-height: 1.1;
+            margin-bottom: 20px; 
+            letter-spacing: -1px; 
+        }
+
+        .hero-subtitle {
+            font-size: 20px; 
+            font-weight: 400; 
+            line-height: 1.5;
+            margin-bottom: 40px; 
+            max-width: 700px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-button {
+            padding: 15px 30px; 
+            border-radius: 8px;
+            font-size: 18px; 
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-button.primary {
+            background-color: var(--button-bg-light);
+            color: var(--button-text-dark);
+        }
+
+        .hero-button.secondary {
+            background-color: #333333; 
+            color: var(--text-white);
+        }
+        
+        /* ---------------------------------------------------------------------- */
+        /* RESPONSIVE DESIGN (BREAKPOINTS)               */
+        /* ---------------------------------------------------------------------- */
+
+        /* Tablet (max-width: 992px) */
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 10px 20px;
+            }
+            .hero-section {
+                padding: 20px 15px 30px; 
+            }
+            .hero-title {
+                font-size: 56px; 
+            }
+            .hero-subtitle {
+                font-size: 18px;
+            }
+        }
+
+        /* Mobile (max-width: 768px) - Hamburger Menu Logic */
+        @media (max-width: 768px) {
+            body {
+                overflow-y: auto; 
+            }
+
+            .navbar-middle, 
+            .navbar-right {
+                display: none; 
+            }
+            .menu-toggle {
+                display: block; 
+                background: none;
+                border: none;
+                color: var(--text-white);
+                font-size: 28px;
+                cursor: pointer;
+                padding: 5px;
+            }
+            .navbar {
+                padding: 15px 20px;
+                justify-content: space-between; 
+                flex-wrap: nowrap;
+            }
+
+            .menu-container {
+                position: absolute;
+                top: 100%; 
+                left: 0;
+                width: 100%;
+                background-color: var(--purple-gradient-middle); 
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                display: flex;
+                flex-direction: column;
+                padding: 0;
+                transform: translateY(-100%); 
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            }
+
+            .menu-container.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+                display: flex; 
+            }
+
+            .menu-container .navbar-middle {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px 0;
+            }
+
+            .menu-container .navbar-middle a {
+                padding: 10px 20px;
+                text-align: left;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .menu-container .navbar-right {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px;
+            }
+
+            .menu-container .navbar-button {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 40px; 
+            }
+            .hero-subtitle {
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 80%;
+                max-width: 300px;
+            }
+            .hero-button {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="canva_logo.png" alt="Canva Logo" class="logo">
+        </div>
+        
+        <button id="menu-toggle" class="menu-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <div id="mobile-menu" class="menu-container">
+            <div class="navbar-middle">
+                <a href="#">Design</a>
+                <a href="#">Product</a>
+                <a href="#">Plans</a>
+                <a href="#">Business</a>
+                <a href="#">Education</a>
+                <a href="#">Help</a>
+            </div>
+            <div class="navbar-right">
+                <button class="navbar-button">Sign up</button>
+                <button class="navbar-button login">Log in</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <h1 class="hero-title">
+            A new era <br> of imagination
+        </h1>
+        <p class="hero-subtitle">
+            Discover a whole new world of skills and tools <br> designed to put your imagination to work.
+        </p>
+        <div class="hero-buttons">
+            <button class="hero-button primary">Start designing for free</button>
+            <button class="hero-button secondary">Explore our launches</button>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButton = document.getElementById('menu-toggle');
+            const menuContainer = document.getElementById('mobile-menu');
+
+            toggleButton.addEventListener('click', () => {
+                menuContainer.classList.toggle('active');
+            });
+            
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    menuContainer.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
